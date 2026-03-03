@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Telegram bot · Mobil app</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- CSS alohida fayl (style.css) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="phone-frame">
+        <!-- ========== STATUS BAR ========== -->
+        <div class="status-bar">
+            <span class="time" id="liveTime">9:41</span>
+            <div class="dynamic-icons">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- ========== BOT PROFILE ========== -->
+        <div class="bot-header">
+            <div class="bot-avatar">
+                <i class="fa-brands fa-telegram"></i>
+            </div>
+            <div class="bot-title">
+                <h1>ShopBot</h1>
+                <div class="handle">
+                    <i class="fa-regular fa-circle-check"></i> @OfficialShopBot
+                </div>
+            </div>
+            <i class="fa-solid fa-ellipsis" style="color:#5f6c80; font-size: 22px;"></i>
+        </div>
+
+        <!-- ========== STATS CARDS ========== -->
+        <div class="stats-grid">
+            <div class="stat-item" id="statChats">
+                <i class="fa-regular fa-message"></i>
+                <div class="stat-value">24.5k</div>
+                <div class="stat-label">chatlar</div>
+            </div>
+            <div class="stat-item" id="statUsers">
+                <i class="fa-regular fa-user"></i>
+                <div class="stat-value">18k+</div>
+                <div class="stat-label">foydalanuvchi</div>
+            </div>
+            <div class="stat-item" id="statOnline">
+                <i class="fa-regular fa-clock"></i>
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">onlayn</div>
+            </div>
+        </div>
+
+        <!-- ========== FEATURES SECTION ========== -->
+        <div class="section-label">
+            <h3>⚡ Imkoniyatlar</h3>
+            <span id="newFeaturesBadge">3 ta yangi</span>
+        </div>
+
+        <div class="feature-list">
+            <div class="feature-row" id="featurePayment">
+                <div class="feature-icon"><i class="fa-regular fa-credit-card"></i></div>
+                <div class="feature-text">
+                    <h4>To‘lov & buyurtma</h4>
+                    <p>Tez xarid, avtomatik chek</p>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color:#b0c5dd;"></i>
+            </div>
+            <div class="feature-row" id="featureNotify">
+                <div class="feature-icon"><i class="fa-regular fa-bell"></i></div>
+                <div class="feature-text">
+                    <h4>Bildirishnomalar</h4>
+                    <p>Status va aksiyalar haqida xabar</p>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color:#b0c5dd;"></i>
+            </div>
+            <div class="feature-row" id="featureLocation">
+                <div class="feature-icon"><i class="fa-regular fa-map"></i></div>
+                <div class="feature-text">
+                    <h4>Filial lokatsiyasi</h4>
+                    <p>Yaqin do‘konlarni topish</p>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color:#b0c5dd;"></i>
+            </div>
+        </div>
+
+        <!-- ========== INLINE KEYBOARD ========== -->
+        <div class="inline-keyboard">
+            <div class="keyboard-title">
+                <i class="fa-regular fa-keyboard"></i> TEZKOR TUGMALAR
+            </div>
+            <div class="button-row">
+                <span class="btn-ibot" id="btnCatalog"><i class="fa-regular fa-rectangle-list"></i> Katalog</span>
+                <span class="btn-ibot" id="btnPayment"><i class="fa-regular fa-credit-card"></i> To‘lov</span>
+            </div>
+            <div class="button-row">
+                <span class="btn-ibot" id="btnHelp"><i class="fa-regular fa-circle-question"></i> Yordam</span>
+                <span class="btn-ibot accent" id="btnPremium"><i class="fa-regular fa-gem"></i> Premium</span>
+                <span class="btn-ibot" id="btnLang"><i class="fa-regular fa-flag"></i> Til</span>
+            </div>
+        </div>
+
+        <!-- ========== CHAT PREVIEW ========== -->
+        <div class="chat-preview" id="chatPreview">
+            <div class="message" id="botMsg1">
+                <div class="message-bot"><i class="fa-brands fa-telegram"></i></div>
+                <div class="bubble">
+                    <p>Assalomu alaykum! 🌟 ShopBot sizga qanday yordam bera oladi?</p>
+                    <time>9:41</time>
+                </div>
+            </div>
+            <div class="message user-message" id="userMsg1">
+                <div style="flex:1;"></div>
+                <div class="bubble">
+                    <p>Mening buyurtmalarimni ko‘rsat</p>
+                    <time>9:42</time>
+                </div>
+            </div>
+            <div class="message" id="botMsg2">
+                <div class="message-bot"><i class="fa-brands fa-telegram"></i></div>
+                <div class="bubble">
+                    <p>Sizda 3 ta faol buyurtma bor. Yetkazilmoqda 🚚</p>
+                    <time id="dynamicTime">9:42</time>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CTA BUTTON (TELEGRAM) ========== -->
+        <div class="telegram-cta" id="telegramCta">
+            <div class="cta-text">
+                <span>Telegram’da ochish</span>
+                <strong>@OfficialShopBot</strong>
+            </div>
+            <div class="cta-button">
+                <i class="fa-brands fa-telegram"></i> Bot
+            </div>
+        </div>
+
+        <!-- ========== HOME BAR ========== -->
+        <div class="home-bar"></div>
+
+        <!-- ========== ATTRIBUTION ========== -->
+        <div class="attribution">
+            <i class="fa-regular fa-hand-point-right" style="margin-right: 4px;"></i> mobil ilova interfeysi
+        </div>
+    </div>
+
+    <!-- JavaScript alohida fayl (script.js) -->
+    <script src="script.js"></script>
+</body>
+</html>
